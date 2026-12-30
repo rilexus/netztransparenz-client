@@ -4,11 +4,12 @@ A TypeScript client for EEG payments per plant and for market values. See [READM
 
 ## Commands
 
-| Task                                                                | Command          |
-| ------------------------------------------------------------------- | ---------------- |
-| Install                                                             | `pnpm install`   |
-| Check a change                                                      | `pnpm check`     |
-| Test against the real website and API, only after changes in `src/` | `pnpm test:live` |
+| Task                                                                | Command                              |
+| ------------------------------------------------------------------- | ------------------------------------ |
+| Install                                                             | `pnpm install`                       |
+| Check a change                                                      | `pnpm check`                         |
+| Test against the real website and API, only after changes in `src/` | `pnpm test:live`                     |
+| Release a version, only when the user asks                          | `pnpm release <patch\|minor\|major>` |
 
 ## Rules
 

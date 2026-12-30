@@ -5,7 +5,25 @@ A TypeScript client for two kinds of data from [netztransparenz.de](https://www.
 - **EEG payments per plant:** whether a plant still gets support under the German Renewable Energy Sources Act (EEG), and how much power it fed in. This data comes from ZIP files and needs no account.
 - **Market values:** the average value of wind and solar power per month and year. This data comes from the Web API and needs an account.
 
-Requires Node.js 22.12 or later.
+## Install
+
+The package installs from GitHub and builds itself during the installation. It needs Node.js 22.12 or later.
+
+With pnpm, first allow the package to run its build in your project's `package.json`:
+
+```json
+{
+  "pnpm": {
+    "onlyBuiltDependencies": ["netztransparenz-client"]
+  }
+}
+```
+
+Then install it:
+
+```sh
+pnpm add github:rilexus/netztransparenz-client
+```
 
 ## EEG payments
 
@@ -83,6 +101,28 @@ pnpm install
 pnpm check       # lint, type check, and offline tests
 pnpm test:live   # sends a few requests to the website and the API
 ```
+
+## Release a new version
+
+Versions follow [semantic versioning](https://semver.org). Choose the part of the version to increase by what changed for people who use the package:
+
+| Part    | Use it for                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------ |
+| `patch` | Fixes that don't change the input or the output, such as after the website changes.        |
+| `minor` | New methods, options, or output fields. Before version 1.0.0, also breaking changes.       |
+| `major` | Breaking changes, such as a renamed or removed field. From 0.x, it releases version 1.0.0. |
+
+Commit your changes on `main`, then run the command with that part:
+
+```sh
+pnpm release patch # Or minor, or major.
+```
+
+The command stops if you have uncommitted changes, if `origin/main` has commits that you don't have, or if `pnpm check` fails. Otherwise, it updates the version in `package.json` and in the install instructions of this README, commits the changes, adds a tag such as `v0.1.1`, and pushes the commit and the tag to GitHub.
+
+The command doesn't run the tests against the real website and API. After changes in `src/`, run `pnpm test:live` first.
+
+Projects that pin a version keep it until you change the tag in their `package.json`.
 
 ## License
 
