@@ -22,7 +22,7 @@ With pnpm, first allow the package to run its build in your project's `package.j
 Then install it:
 
 ```sh
-pnpm add github:rilexus/netztransparenz-client
+pnpm add github:rilexus/netztransparenz-client#v0.1.1
 ```
 
 ## EEG payments
