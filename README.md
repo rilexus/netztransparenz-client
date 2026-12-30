@@ -32,7 +32,7 @@ for (const file of await listPaymentFiles()) {
 
 | Field       | Value                                                                             |
 | ----------- | --------------------------------------------------------------------------------- |
-| `supported` | Whether the plant was entitled to support during at least a part of the year      |
+| `supported` | Whether the plant sold power with EEG support during at least a part of the year  |
 | `kWh`       | The power that the plant fed in, with or without support                          |
 | `payment`   | What the plant received, in euros, including refunds that don't depend on support |
 | `saleTypes` | How the power was sold, such as `marketPremium`                                   |
@@ -42,6 +42,7 @@ To get the single rows, use `readPayments` alone.
 ### Behavior to know about
 
 - **Use `supported`, not `payment`, to find out if support has ended.** The market premium is zero while power prices are high, and plants without support can still get small refunds.
+- **`false` doesn't prove that the entitlement has ended.** Operators can also choose to sell directly without support for a while. Compare the value with the commissioning year.
 - **A missing plant hasn't necessarily left support.** Plants without support usually stay in the files. Look in the files of all four operators, and search by plant key and by register number.
 - **`supported` covers the whole year.** For a plant whose support ended on 31 December 2025, the value for 2025 is `true`.
 - **Several turbines can share a plant key.** The payments and kWh then belong to all of them together.
@@ -82,3 +83,7 @@ pnpm install
 pnpm check       # lint, type check, and offline tests
 pnpm test:live   # sends a few requests to the website and the API
 ```
+
+## License
+
+[MIT](LICENSE). The license covers this code, not the data from netztransparenz.de.

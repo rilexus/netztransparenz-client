@@ -2,6 +2,7 @@
   "name": "netztransparenz-client",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "TypeScript client for EEG payments per plant and market values from netztransparenz.de",
   "repository": {
     "type": "git",

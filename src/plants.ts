@@ -5,8 +5,9 @@ export interface PlantYear {
   plantKey: string;
   registerNumber: string;
   /**
-   * Whether the plant was entitled to EEG support during at least a part of the year. This doesn't
-   * depend on the amount, because the market premium is zero while power prices are high.
+   * Whether the plant sold power with EEG support during at least a part of the year. This doesn't
+   * depend on the amount, because the market premium is zero while power prices are high. If it's
+   * false, the operator might also have chosen to sell without support.
    */
   supported: boolean;
   /** The power that the plant fed in, with or without support. */
